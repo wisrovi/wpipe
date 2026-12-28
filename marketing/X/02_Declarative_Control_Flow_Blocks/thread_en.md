@@ -1,27 +1,25 @@
-🧵 1/3 Condition, For, Parallel & Background: 4 composable blocks inside wpipe
+🧵 1/3 Real workflows are never just A -> B -> C.
 
-Real workflows are never just A -> B -> C; they branch, loop, fan out, and fire background jobs.
+Hardcoding nested if/else trees and manual threads inside business functions makes pipelines impossible to test.
 
----
-2/3 wpipe exports composable control blocks (Condition, For, Parallel, Background) directly from the top-level package.
-
-```python
-from wpipe import Pipeline, Condition, Parallel, step
-
-@step(name="score")
-def score(ctx):
-    return {"score": 0.92}
-
-pipe = Pipeline(pipeline_name="control_flow")
-pipe.set_steps([
-    score,
-    Condition("score > 0.8", true_steps=[], false_steps=[]),
-])
-```
+WPipe v2.2.0 exports 4 composable control-flow blocks at top-level. 👇
 
 ---
-3/3 MIT Open Source · 4 native control-flow blocks · 30 example directories
+2/3 Condition, For, Parallel & Background:
+
+from wpipe import Pipeline, Condition, step
+@step(name="s")
+def s(c): return {"score": 0.9}
+@step(name="ok")
+def ok(c): return {"ok": True}
+Pipeline(pipeline_name="cf").set_steps([s, Condition("score>0.8", [ok])]).run({})
+
+---
+3/3 MIT · Python >=3.9 · Use bounded For loops & single-node scope.
+
+How do you keep branching & background jobs testable in Python?
+
+Try in 10s: pip install wpipe
 ⭐ https://github.com/wisrovi/wpipe
-📦 pip install wpipe
 
-#Python #WorkflowAutomation #CleanCode #OpenSource #WisroviSuite
+#Python #OpenSource #WisroviSuite
