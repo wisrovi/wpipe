@@ -1,29 +1,24 @@
-🧵 1/3 Deja de pegar scripts con cron: pipelines code-first en Python con wpipe
+🧵 1/3 Deja de pegar scripts con cron.
 
-La mayoría de automatizaciones en Python empiezan como un script de 30 líneas y acaban en código espagueti imposible de depurar.
+Muchas automatizaciones en Python empiezan con 30 líneas y acaban en espagueti—y Airflow o Celery + Redis sobran para microservicios y nodos edge.
+
+WPipe v2.2.0: orquestación code-first sin broker externo. 👇
 
 ---
-2/3 wpipe v2.2.0 modela flujos como funciones Python puras decoradas con @step dentro de un orquestador Pipeline con carga perezosa.
+2/3 Pool SQLite WAL (<15ms en v2.1.2) + 30 símbolos _LAZY_MAP:
 
-```python
 from wpipe import Pipeline, step
-
 @step(name="extract")
-def extract(ctx):
-    return {"items": [1, 2, 3]}
-
-@step(name="transform")
-def transform(ctx):
-    return {"total": sum(ctx["items"])}
-
-pipe = Pipeline(pipeline_name="etl_core")
-pipe.set_steps([extract, transform])
-print(pipe.run({}))
-```
+def extract(c): return {"items": [1, 2, 3]}
+Pipeline(pipeline_name="etl").set_steps([extract]).run({})
+# {'_pipeline_start_time': '...', 'items': [1, 2, 3]}
 
 ---
-3/3 Código abierto MIT · 30 lazy-loaded symbols · MIT · Python >=3.9
-⭐ https://github.com/wisrovi/wpipe
-📦 pip install wpipe
+3/3 MIT · Python >=3.9 · Enfoque single-node (no clústeres K8s).
 
-#Python #OpenSource #SoftwareArchitecture #DataEngineering #WisroviSuite
+¿Dónde trazas la línea entre cron y un orquestador completo?
+
+Prueba en 10s: pip install wpipe
+⭐ https://github.com/wisrovi/wpipe
+
+#Python #OpenSource #WisroviSuite
