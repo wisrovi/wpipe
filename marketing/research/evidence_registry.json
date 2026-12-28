@@ -132,6 +132,16 @@
       "evidence_type": "live_execution",
       "verification_status": "VERIFIED",
       "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-014",
+      "claim": "Ejecución verificada de Condition('score > 0.8', branch_true=[approve], branch_false=[reject]) dentro de Pipeline(pipeline_name='control_flow').set_steps([score, cond]).run({}).",
+      "value": "OUTPUT: {'_pipeline_start_time': '...', 'score': 0.92, 'decision': 'approved'}",
+      "source": "python3 live execution & wpipe/pipe/components/logic_blocks.py#L33-L58",
+      "location": "wpipe/pipe/components/logic_blocks.py#L33-L58",
+      "evidence_type": "live_execution",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
     }
   ]
 }

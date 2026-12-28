@@ -1,31 +1,37 @@
-# Condition, For, Parallel & Background: 4 composable blocks inside wpipe
+Real workflows are never just A -> B -> C.
 
-Real workflows are never just A -> B -> C; they branch, loop, fan out, and fire background jobs.
+They branch, loop, fan out in parallel, and trigger background jobs—and hardcoding nested if/else trees and ad-hoc threads inside business functions makes pipelines impossible to test or inspect.
 
-Hardcoding if/else trees and ad-hoc threads inside business logic makes pipelines impossible to test or inspect. wpipe exports composable control blocks (Condition, For, Parallel, Background) directly from the top-level package.
+In wpipe v2.2.0 (Python >=3.9, MIT license), 4 composable control-flow blocks are exported directly from the top-level package:
 
-Key verified capabilities (Dia 02):
-- Condition routes execution paths dynamically from context expressions.
-- For provides bounded loop execution with explicit stop validation.
-- Background runs fire-and-forget tasks without blocking the main pipeline.
+• Condition: routes execution dynamically using Python expressions against context (branch_true / branch_false)
+• For: bounded loop execution with explicit stop validation
+• Parallel: concurrent I/O or CPU execution with Process-to-Thread fallback (v2.1.4)
+• Background: fire-and-forget tasks without blocking the main pipeline
 
-```python
-from wpipe import Pipeline, Condition, Parallel, step
+Verified runnable example:
+
+from wpipe import Pipeline, Condition, step
 
 @step(name="score")
-def score(ctx):
-    return {"score": 0.92}
+def score(ctx): return {"score": 0.92}
 
-pipe = Pipeline(pipeline_name="control_flow")
-pipe.set_steps([
-    score,
-    Condition("score > 0.8", true_steps=[], false_steps=[]),
-])
-```
+@step(name="approve")
+def approve(ctx): return {"decision": "approved"}
 
-Review the attached 7-slide A6 technical guide (`companion_en.pdf`).
+@step(name="reject")
+def reject(ctx): return {"decision": "rejected"}
 
-GitHub: https://github.com/wisrovi/wpipe
-PyPI: https://pypi.org/project/wpipe/
+cond = Condition("score > 0.8", branch_true=[approve], branch_false=[reject])
+res = Pipeline(pipeline_name="control_flow").set_steps([score, cond]).run({})
+# -> {'_pipeline_start_time': '...', 'score': 0.92, 'decision': 'approved'}
 
-#Python #WorkflowAutomation #CleanCode #OpenSource #WisroviSuite
+Swipe through the attached 7-slide technical guide for the control-flow diagrams, trade-offs (use bounded For loops and keep orchestration single-node/embedded rather than multi-cluster Kubernetes), and examples across 30 suites.
+
+How do you keep branching and background tasks testable in your Python pipelines?
+
+Try it in 10 seconds: pip install wpipe
+Explore the code & examples: https://github.com/wisrovi/wpipe
+More engineering notes: https://wisrovi.dev
+
+#Python #WorkflowAutomation #SoftwareArchitecture #CleanCode #WisroviSuite
