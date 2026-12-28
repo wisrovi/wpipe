@@ -122,6 +122,16 @@
       "evidence_type": "test_run",
       "verification_status": "VERIFIED",
       "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-013",
+      "claim": "Ejecución verificada de Pipeline(pipeline_name='etl_core') con @step(name='extract') y @step(name='transform') mediante set_steps() y run({}), propagando contexto dict automáticamente.",
+      "value": "OUTPUT: {'_pipeline_start_time': '...', 'items': [1, 2, 3], 'total': 6}",
+      "source": "python3 live execution in wpipe",
+      "location": "wpipe/pipe/ & wpipe/decorators/",
+      "evidence_type": "live_execution",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
     }
   ]
 }

@@ -20,5 +20,7 @@
   "retries": 0,
   "last_commit": "PENDING_COMMIT",
   "timestamp": "2026-12-28T17:21:20",
-  "pending_cooldown_seconds": 0
+  "pending_cooldown_seconds": 1200,
+  "cooldown_policy": "1200s (20 minutes) mandatory after each individual publication approval (text or video) before processing the next publication",
+  "subagent_tribunal_policy": "Each individual publication must be evaluated by 6 independent critic subagents (>= 8.0/10 each) before final release"
 }
