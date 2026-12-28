@@ -2,10 +2,10 @@
   "campaign": "wpipe-v2.2.0-megacampaign",
   "repository": "wpipe",
   "branch": "DEV-WSRV/marketing",
-  "current_phase": "FASE_12_AUDITORIA_GLOBAL",
-  "last_processed_piece": "WPIPE-0144",
-  "approved_pieces": 144,
-  "pending_pieces": 0,
+  "current_phase": "CONTINUOUS_SUBAGENT_QA_AND_COOLDOWN",
+  "last_processed_piece": "WPIPE-0001",
+  "approved_pieces": 1,
+  "pending_pieces": 143,
   "blocked_pieces": 4,
   "errors": [
     {
@@ -18,8 +18,10 @@
     }
   ],
   "retries": 0,
-  "last_commit": "PENDING_COMMIT",
-  "timestamp": "2026-12-28T17:21:20",
+  "last_commit": "c9ab083",
+  "timestamp": "2026-12-28T17:36:00+01:00",
+  "cooldown_started_at": "2026-12-28T17:36:00+01:00",
+  "cooldown_ends_at": "2026-12-28T17:56:00+01:00",
   "pending_cooldown_seconds": 1200,
   "cooldown_policy": "1200s (20 minutes) mandatory after each individual publication approval (text or video) before processing the next publication",
   "subagent_tribunal_policy": "Each individual publication must be evaluated by 6 independent critic subagents (>= 8.0/10 each) before final release"
