@@ -1,31 +1,37 @@
-# Condition, For, Parallel y Background: 4 bloques componibles en wpipe
+Los flujos reales nunca son solo A -> B -> C.
 
-Los flujos reales nunca son solo A -> B -> C; se ramifican, iteran, paralelizan y lanzan tareas en segundo plano.
+Se ramifican, iteran, se ejecutan en paralelo y lanzan tareas en segundo plano—y mezclar árboles if/else o threads manuales dentro de tu lógica de negocio hace que los pipelines sean imposibles de testear o inspeccionar.
 
-Mezclar árboles if/else y threads manuales dentro de la lógica de negocio hace que el flujo sea imposible de testear. wpipe exporta bloques de control componibles (Condition, For, Parallel, Background) directamente desde el paquete principal.
+En wpipe v2.2.0 (Python >=3.9, licencia MIT), 4 bloques componibles de flujo de control se exportan directamente desde el paquete principal:
 
-Capacidades verificadas (Día 02):
-- Condition enruta ramas dinámicamente según expresiones del contexto.
-- For ofrece bucles acotados con validación explícita de parada.
-- Background ejecuta tareas fire-and-forget sin bloquear el flujo principal.
+• Condition: enruta ramas dinámicamente con expresiones Python sobre el contexto (branch_true / branch_false)
+• For: bucles acotados con validación explícita de parada
+• Parallel: ejecución concurrente I/O o CPU con fallback automático Proceso a Hilo (v2.1.4)
+• Background: tareas fire-and-forget sin bloquear el pipeline principal
 
-```python
-from wpipe import Pipeline, Condition, Parallel, step
+Ejemplo mínimo verificado:
+
+from wpipe import Pipeline, Condition, step
 
 @step(name="score")
-def score(ctx):
-    return {"score": 0.92}
+def score(ctx): return {"score": 0.92}
 
-pipe = Pipeline(pipeline_name="control_flow")
-pipe.set_steps([
-    score,
-    Condition("score > 0.8", true_steps=[], false_steps=[]),
-])
-```
+@step(name="approve")
+def approve(ctx): return {"decision": "approved"}
 
-Revisa la guía técnica adjunta de 7 diapositivas (`companion_es.pdf`).
+@step(name="reject")
+def reject(ctx): return {"decision": "rejected"}
 
-GitHub: https://github.com/wisrovi/wpipe
-PyPI: https://pypi.org/project/wpipe/
+cond = Condition("score > 0.8", branch_true=[approve], branch_false=[reject])
+res = Pipeline(pipeline_name="control_flow").set_steps([score, cond]).run({})
+# -> {'_pipeline_start_time': '...', 'score': 0.92, 'decision': 'approved'}
 
-#Python #WorkflowAutomation #CleanCode #OpenSource #WisroviSuite
+Desliza la guía técnica adjunta de 7 diapositivas para ver los diagramas de flujo, los trade-offs (usar bucles For acotados y enfoque single-node/embebido frente a clústeres Kubernetes) y 30 suites de ejemplo.
+
+¿Cómo mantienes testeables las ramificaciones y tareas en segundo plano en tus pipelines Python?
+
+Pruébalo en 10 segundos: pip install wpipe
+Código fuente y ejemplos: https://github.com/wisrovi/wpipe
+Más notas de ingeniería: https://wisrovi.dev
+
+#Python #WorkflowAutomation #ArquitecturaSoftware #CleanCode #WisroviSuite
