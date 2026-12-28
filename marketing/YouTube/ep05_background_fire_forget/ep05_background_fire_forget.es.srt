@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,767
+¿Tu pipeline espera 5 segundos extra solo por enviar una notificación?
+
+2
+00:00:06,767 --> 00:00:12,007
+Tras Condition y For, hoy desacoplamos tareas secundarias con Background.
+
+3
+00:00:12,007 --> 00:00:18,272
+Background ejecuta tareas fire-and-forget sin bloquear el flujo principal.
+
+4
+00:00:18,272 --> 00:00:30,248
+pip install wpipe  |  Ep. 6/40: Carga diferida con _LAZY_MAP

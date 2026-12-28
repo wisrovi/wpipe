@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,700
+¿Un bucle infinito en un worker te ha tumbado la RAM alguna vez?
+
+2
+00:00:05,700 --> 00:00:11,922
+Ya sabemos ramificar con Condition (Ep. 3); hoy iteramos con seguridad usando For.
+
+3
+00:00:11,922 --> 00:00:18,187
+El bloque For ejecuta bucles acotados con validación explícita de parada.
+
+4
+00:00:18,187 --> 00:00:29,917
+pip install wpipe  |  Ep. 5/40: Tareas en segundo plano con Background

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,977
+¿Tienes 20 pasos repartidos en módulos y los registras uno a uno?
+
+2
+00:00:05,977 --> 00:00:11,730
+Cerramos Temporada 1 unificando pasos dispersos con StepRegistry.
+
+3
+00:00:11,730 --> 00:00:18,880
+get_step_registry() y AutoRegister centralizan pasos etiquetados por módulo.
+
+4
+00:00:18,880 --> 00:00:31,187
+pip install wpipe  |  Ep. 9/40: Cómo WPipe eliminó 'database is locked'

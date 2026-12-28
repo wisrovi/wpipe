@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,380
+¿Pasas diccionarios gigantes entre funciones sin saber qué falló?
+
+2
+00:00:05,380 --> 00:00:14,462
+En Ep. 1 vimos Pipeline sin brokers. Hoy ordenamos cada paso con @step.
+
+3
+00:00:14,462 --> 00:00:21,751
+@step registra nombre, metadatos y propaga deltas dict automáticamente.
+
+4
+00:00:21,751 --> 00:00:37,769
+pip install wpipe  |  Ep. 3/40: Ramificación condicional con Condition

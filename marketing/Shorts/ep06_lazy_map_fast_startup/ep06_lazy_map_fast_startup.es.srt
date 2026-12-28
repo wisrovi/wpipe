@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,212
+¿Por qué tarda tanto en importar tu CLI si solo usas 2 funciones?
+
+2
+00:00:06,212 --> 00:00:18,557
+Tras tareas Background (Ep. 5), hoy vemos cómo WPipe evita cargas pesadas al importar.
+
+3
+00:00:18,557 --> 00:00:27,659
+__getattr__ y _LAZY_MAP difieren 30 símbolos como Rich, Tqdm y Psutil hasta su uso real.
+
+4
+00:00:27,659 --> 00:00:41,629
+pip install wpipe  |  Ep. 7/40: Utilidades de contexto dict y objetos

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,543
+¿Tus pipelines son un laberinto de if y else imposibles de testear?
+
+2
+00:00:06,543 --> 00:00:14,707
+Tras ordenar pasos con @step en Ep. 2, hoy separamos la topología con Condition.
+
+3
+00:00:14,707 --> 00:00:30,347
+Condition(expr, branch_true, branch_false) evalúa el contexto en runtime.
+
+4
+00:00:30,347 --> 00:00:41,065
+pip install wpipe  |  Ep. 4/40: Bucles seguros con el bloque For

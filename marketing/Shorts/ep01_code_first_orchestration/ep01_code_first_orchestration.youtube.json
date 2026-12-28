@@ -1,0 +1,34 @@
+{
+  "episode": "Serie WPipe  |  T1 · Ep. 1/40",
+  "youtube_title": "Orquestación Code-First sin Brokers (Serie WPipe  |  T1 · Ep. 1/40) #Shorts",
+  "cohost_voice": "Sofia Hellen",
+  "primary_voice": "Wisrovi (XTTS-v2 Cloned)",
+  "evidence_ids": "EV-001, EV-003, EV-004, EV-005, EV-013",
+  "tags": [
+    "python",
+    "wpipe",
+    "orchestration",
+    "opensource",
+    "Shorts"
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "ACTO 1  |  HOOK"
+    },
+    {
+      "time": "00:05",
+      "title": "ACTO 2  |  RECAP & CONTEXTO"
+    },
+    {
+      "time": "00:12",
+      "title": "ACTO 3  |  SOLUCION & DATOS"
+    },
+    {
+      "time": "00:22",
+      "title": "ACTO 4  |  PRUEBA & SIGUIENTE"
+    }
+  ],
+  "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe | Autor: https://wisrovi.dev",
+  "render_status": "RENDERED_STUDIO_XTTS_2VOICE"
+}

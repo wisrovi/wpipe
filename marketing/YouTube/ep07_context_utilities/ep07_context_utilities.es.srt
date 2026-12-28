@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,380
+¿Cansado de convertir objetos y diccionarios a mano en cada paso?
+
+2
+00:00:05,380 --> 00:00:12,243
+En Ep. 6 optimizamos el arranque; hoy simplificamos la entrada de datos.
+
+3
+00:00:12,243 --> 00:00:21,985
+WPipe exporta auto_dict_input, object_to_dict, to_obj y dict_to_sns.
+
+4
+00:00:21,985 --> 00:00:34,089
+pip install wpipe  |  Ep. 8/40: Registro automático con StepRegistry

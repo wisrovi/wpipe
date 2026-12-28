@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,743
+¿Sigues levantando Redis y Celery para 5 pasos en Python?
+
+2
+00:00:05,743 --> 00:00:12,978
+WPipe convierte funciones Python en pipelines resilientes sin brokers externos.
+
+3
+00:00:12,978 --> 00:00:22,539
+@step + Pipeline + SQLite WAL (<15ms) + 30 símbolos lazy.
+
+4
+00:00:22,539 --> 00:00:34,472
+pip install wpipe  |  Ep. 2/40: El Decorador @step y Contexto Dict
