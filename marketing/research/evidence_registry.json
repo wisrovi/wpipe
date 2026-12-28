@@ -1,0 +1,127 @@
+{
+  "project": "wpipe",
+  "version": "2.2.0",
+  "verified_at": "2026-12-28T17:20:00+01:00",
+  "evidences": [
+    {
+      "id": "EV-001",
+      "claim": "WPipe v2.2.0 es una librería Python (>=3.9) bajo licencia MIT para orquestación de pipelines con integración de API y seguimiento de ejecución.",
+      "value": "version=2.2.0, requires-python>=3.9, license=MIT",
+      "source": "pyproject.toml & LICENSE",
+      "location": "pyproject.toml#L6-L15",
+      "evidence_type": "manifest",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-002",
+      "claim": "Dependencias de producción ligeras y enfocadas: requests, loguru, pandas, pyyaml, tqdm, rich, pydantic, fastapi, uvicorn y wsqlite.",
+      "value": "10 core dependencies",
+      "source": "pyproject.toml",
+      "location": "pyproject.toml#L34-L45",
+      "evidence_type": "manifest",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-003",
+      "claim": "Lazy loading en wpipe/__init__.py mediante _LAZY_MAP y __getattr__ para diferir la carga de módulos pesados (Rich, Tqdm, Psutil) hasta su uso real.",
+      "value": "30 símbolos en _LAZY_MAP + Wsqlite",
+      "source": "wpipe/__init__.py",
+      "location": "wpipe/__init__.py#L77-L129",
+      "evidence_type": "source_code",
+      "verification_status": "IMPLEMENTED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-004",
+      "claim": "Connection pooling thread-safe para SQLite con PRAGMA journal_mode=WAL, synchronous=OFF, cache_size=-10000 y busy_timeout=60000.",
+      "value": "WAL mode + RLock + atexit cleanup",
+      "source": "wpipe/__init__.py",
+      "location": "wpipe/__init__.py#L14-L74",
+      "evidence_type": "source_code",
+      "verification_status": "IMPLEMENTED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-005",
+      "claim": "Reducción documentada de latencia de ejecución de ~300ms a <15ms en v2.1.2 mediante PRAGMA synchronous=OFF, commit único al finalizar y lazy loading.",
+      "value": "~300ms -> <15ms",
+      "source": "CHANGELOG.md",
+      "location": "CHANGELOG.md#L33-L42",
+      "evidence_type": "changelog",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-006",
+      "claim": "Aceleración verificada de 3.9x en ejecución paralela I/O-bound (4 tareas de 0.5s: 2.00s secuencial vs 0.51s paralelo con ParallelExecutor max_workers=4).",
+      "value": "3.9x speedup (2.00s -> 0.51s)",
+      "source": "examples/20_benchmarks/phase2_benchmarks.py",
+      "location": "examples/20_benchmarks/phase2_benchmarks.py#L15-L45",
+      "evidence_type": "reproducible_benchmark",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-007",
+      "claim": "Fallback automático en Parallel de Procesos a Hilos cuando los objetos del contexto no son serializables (evitando Can't pickle).",
+      "value": "Process -> Thread automatic fallback",
+      "source": "CHANGELOG.md",
+      "location": "CHANGELOG.md#L20-L21",
+      "evidence_type": "changelog",
+      "verification_status": "IMPLEMENTED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-008",
+      "claim": "Suite de pruebas ejecutada con pytest: 109 tests superados y 25 fallos (principalmente tests async sin pytest-asyncio en el entorno global y tracking/export).",
+      "value": "109 passed, 25 failed (14.99s)",
+      "source": "pytest execution output",
+      "location": "test/",
+      "evidence_type": "test_run",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-009",
+      "claim": "Bloques lógicos nativos componibles: Pipeline, PipelineAsync, @step, Condition, For, Parallel, Background, CheckpointManager, TaskTimer, ResourceMonitor, PipelineContext.",
+      "value": "11+ bloques principales exportados en __all__",
+      "source": "wpipe/__init__.py & README.md",
+      "location": "README.md#L78-L91",
+      "evidence_type": "source_code",
+      "verification_status": "IMPLEMENTED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-010",
+      "claim": "30 directorios de ejemplos reales cubriendo desde pipelines básicos hasta microservicios, checkpointing, timeouts, nested pipelines, dashboard web y benchmarks.",
+      "value": "30 example directories",
+      "source": "examples/",
+      "location": "examples/",
+      "evidence_type": "examples",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-011",
+      "claim": "Captura forense de errores ignorando frames de librerías externas para señalar el archivo y línea exactos del código de usuario.",
+      "value": "User-frame traceback isolation",
+      "source": "CHANGELOG.md & README.md",
+      "location": "CHANGELOG.md#L25-L27",
+      "evidence_type": "changelog",
+      "verification_status": "IMPLEMENTED",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "EV-012",
+      "claim": "El benchmark de decoradores en examples/20_benchmarks/phase2_benchmarks.py presenta un bug conocido (from wpipe.decorators import step importa el submódulo en vez del decorador).",
+      "value": "TypeError: 'module' object is not callable",
+      "source": "examples/20_benchmarks/phase2_benchmarks.py execution",
+      "location": "examples/20_benchmarks/phase2_benchmarks.py#L90",
+      "evidence_type": "test_run",
+      "verification_status": "VERIFIED",
+      "checked_at": "2026-12-28"
+    }
+  ]
+}

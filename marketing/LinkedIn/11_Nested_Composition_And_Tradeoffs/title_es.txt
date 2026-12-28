@@ -1,0 +1,1 @@
+Pipelines anidados modulares en wpipe (y benchmarks honestos de overhead)

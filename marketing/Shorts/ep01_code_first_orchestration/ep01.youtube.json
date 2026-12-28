@@ -1,0 +1,15 @@
+{
+  "episode": "Ep. 1/4",
+  "youtube_title": "WPipe v2.2.0: Orquestación Python sin Redis ni Airflow (Ep. 1/4) #Shorts",
+  "format_16_9": "1920x1080 @ 30fps (PENDING ffmpeg)",
+  "format_9_16": "1080x1920 @ 30fps (PENDING ffmpeg)",
+  "language": "es",
+  "tags": ["python", "wpipe", "orchestration", "fastapi", "opensource", "Shorts"],
+  "chapters": [
+    {"time": "00:00", "title": "El problema de cron vs Airflow"},
+    {"time": "00:09", "title": "Bloques @step, Condition y Parallel"},
+    {"time": "00:52", "title": "Try-in-10-Seconds: pip install wpipe"}
+  ],
+  "pinned_comment": "Prueba WPipe en 10 segundos: `pip install wpipe` — Repo MIT: https://github.com/wisrovi/wpipe",
+  "render_status": "BLOCKED_MISSING_FFMPEG_EDGE_TTS"
+}

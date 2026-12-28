@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:04,000
+¿Sigues levantando Redis y Celery para ejecutar 5 pasos en Python?
+
+2
+00:00:04,000 --> 00:00:09,000
+Los scripts con cron fallan sin trazabilidad; Airflow es excesivo para microservicios.
+
+3
+00:00:09,000 --> 00:00:52,000
+WPipe v2.2.0 orquesta @step, Condition, For y Parallel en Python puro con SQLite WAL.
+
+4
+00:00:52,000 --> 00:01:00,000
+Pruébalo en 10 segundos: pip install wpipe. github.com/wisrovi/wpipe

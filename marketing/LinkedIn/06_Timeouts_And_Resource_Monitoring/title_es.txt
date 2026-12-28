@@ -1,0 +1,1 @@
+Detén tareas colgadas y picos de RAM: TaskTimer y ResourceMonitor en wpipe

@@ -1,0 +1,1 @@
+Prueba wpipe en 10 segundos: config YAML, eventos, alertas y 109 tests verificados

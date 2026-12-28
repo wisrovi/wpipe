@@ -1,0 +1,24 @@
+{
+  "campaign": "wpipe-v2.2.0-megacampaign",
+  "repository": "wpipe",
+  "branch": "DEV-WSRV/marketing",
+  "current_phase": "FASE_12_AUDITORIA_GLOBAL",
+  "last_processed_piece": "WPIPE-0144",
+  "approved_pieces": 144,
+  "pending_pieces": 0,
+  "blocked_pieces": 4,
+  "errors": [
+    {
+      "date": "2026-12-28T17:21:20",
+      "component": "video_render",
+      "description": "ffmpeg, ffprobe, and edge-tts are not installed in host environment",
+      "cause": "Missing system audiovisual binaries",
+      "corrective_action": "Generated 4 complete 4-act scripts, .srt subtitles, and .youtube.json metadata; marked .mp4 rendering as BLOCKED pending ffmpeg/edge-tts.",
+      "result": "Scripts & metadata ready; binary rendering deferred"
+    }
+  ],
+  "retries": 0,
+  "last_commit": "PENDING_COMMIT",
+  "timestamp": "2026-12-28T17:21:20",
+  "pending_cooldown_seconds": 0
+}

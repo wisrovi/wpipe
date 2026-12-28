@@ -1,0 +1,1 @@
+Never restart a 2-hour pipeline from step 1: CheckpointManager in wpipe

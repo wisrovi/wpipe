@@ -1,0 +1,1 @@
+Contratos de datos tipados entre pasos con PipelineContext y Pydantic v2

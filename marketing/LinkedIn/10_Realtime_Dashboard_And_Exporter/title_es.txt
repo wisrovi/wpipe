@@ -1,0 +1,1 @@
+Dashboard FastAPI en tiempo real + Exportador JSON/CSV integrados en wpipe

@@ -1,0 +1,1 @@
+Aceleración verificada de 3.9x en I/O + fallback automático Proceso a Hilo en wpipe

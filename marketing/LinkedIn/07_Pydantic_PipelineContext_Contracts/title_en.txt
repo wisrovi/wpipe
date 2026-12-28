@@ -1,0 +1,1 @@
+Typed data contracts between pipeline steps with Pydantic v2 PipelineContext

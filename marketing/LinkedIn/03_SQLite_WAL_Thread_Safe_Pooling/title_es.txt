@@ -1,0 +1,1 @@
+Cómo wpipe eliminó 'database is locked' y bajó la latencia SQLite de ~300ms a <15ms

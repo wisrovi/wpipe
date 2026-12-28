@@ -1,0 +1,1 @@
+Nunca reinicies un pipeline de 2 horas desde el paso 1: CheckpointManager en wpipe

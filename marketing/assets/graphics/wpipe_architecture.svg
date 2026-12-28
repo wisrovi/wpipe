@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <rect width="960" height="420" rx="16" fill="#0b1120"/>
+  <text x="480" y="42" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">WPipe v2.2.0 — Zero-Broker Orchestration Architecture</text>
+  <!-- Input -->
+  <rect x="40" y="150" width="160" height="100" rx="12" fill="#131c33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="120" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#38bdf8">PipelineContext</text>
+  <text x="120" y="216" text-anchor="middle" font-family="monospace" font-size="12" fill="#94a3b8">Pydantic v2</text>
+  <!-- Orchestrator -->
+  <rect x="250" y="90" width="440" height="220" rx="14" fill="#131c33" stroke="#6366f1" stroke-width="2"/>
+  <text x="470" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Pipeline / PipelineAsync Engine</text>
+  <rect x="275" y="145" width="120" height="58" rx="8" fill="#0b1120" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="335" y="179" text-anchor="middle" font-family="monospace" font-size="13" fill="#38bdf8">@step</text>
+  <rect x="410" y="145" width="120" height="58" rx="8" fill="#0b1120" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="470" y="179" text-anchor="middle" font-family="monospace" font-size="13" fill="#38bdf8">Condition/For</text>
+  <rect x="545" y="145" width="120" height="58" rx="8" fill="#0b1120" stroke="#10b981" stroke-width="1.5"/>
+  <text x="605" y="179" text-anchor="middle" font-family="monospace" font-size="13" fill="#10b981">Parallel (3.9x)</text>
+  <rect x="275" y="222" width="185" height="62" rx="8" fill="#0b1120" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="367" y="258" text-anchor="middle" font-family="monospace" font-size="12" fill="#cbd5e1">CheckpointManager</text>
+  <rect x="480" y="222" width="185" height="62" rx="8" fill="#0b1120" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="572" y="258" text-anchor="middle" font-family="monospace" font-size="12" fill="#cbd5e1">TaskTimer &amp; RAM</text>
+  <!-- Outputs -->
+  <rect x="740" y="100" width="180" height="86" rx="12" fill="#131c33" stroke="#10b981" stroke-width="2"/>
+  <text x="830" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#10b981">SQLite WAL Pool</text>
+  <text x="830" y="160" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">Thread-safe &lt;15ms</text>
+  <rect x="740" y="214" width="180" height="86" rx="12" fill="#131c33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="830" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#38bdf8">FastAPI Dashboard</text>
+  <text x="830" y="274" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">JSON / CSV Export</text>
+  <!-- Arrows -->
+  <path d="M200 200 H250" stroke="#38bdf8" stroke-width="3" fill="none"/>
+  <path d="M690 143 H740" stroke="#10b981" stroke-width="3" fill="none"/>
+  <path d="M690 257 H740" stroke="#38bdf8" stroke-width="3" fill="none"/>
+</svg>

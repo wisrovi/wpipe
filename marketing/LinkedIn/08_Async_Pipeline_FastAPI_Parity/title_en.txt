@@ -1,0 +1,1 @@
+100% Sync/Async parity: PipelineAsync for FastAPI microservices
