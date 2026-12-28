@@ -3,9 +3,9 @@
   "repository": "wpipe",
   "branch": "DEV-WSRV/marketing",
   "current_phase": "CONTINUOUS_SUBAGENT_QA_AND_COOLDOWN",
-  "last_processed_piece": "WPIPE-0021",
-  "approved_pieces": 21,
-  "pending_pieces": 123,
+  "last_processed_piece": "WPIPE-0022",
+  "approved_pieces": 22,
+  "pending_pieces": 122,
   "blocked_pieces": 4,
   "errors": [
     {
@@ -19,9 +19,9 @@
   ],
   "retries": 0,
   "last_commit": "d6c400b",
-  "timestamp": "2026-12-29T00:29:00+01:00",
-  "cooldown_started_at": "2026-12-29T00:29:00+01:00",
-  "cooldown_ends_at": "2026-12-29T00:49:00+01:00",
+  "timestamp": "2026-12-29T00:50:00+01:00",
+  "cooldown_started_at": "2026-12-29T00:50:00+01:00",
+  "cooldown_ends_at": "2026-12-29T01:10:00+01:00",
   "pending_cooldown_seconds": 1200,
   "cooldown_policy": "1200s (20 minutes) mandatory after each individual publication approval (text or video) before processing the next publication",
   "subagent_tribunal_policy": "Each individual publication must be evaluated by 6 independent critic subagents (>= 8.0/10 each) before final release"

@@ -1,27 +1,25 @@
-🧵 1/3 Condition, For, Parallel y Background: 4 bloques componibles en wpipe
+🧵 1/3 Los flujos reales nunca son solo A -> B -> C.
 
-Los flujos reales nunca son solo A -> B -> C; se ramifican, iteran, paralelizan y lanzan tareas en segundo plano.
+Meter if/else anidados e hilos manuales dentro de tu lógica de negocio vuelve tus pipelines imposibles de testear.
 
----
-2/3 wpipe exporta bloques de control componibles (Condition, For, Parallel, Background) directamente desde el paquete principal.
-
-```python
-from wpipe import Pipeline, Condition, Parallel, step
-
-@step(name="score")
-def score(ctx):
-    return {"score": 0.92}
-
-pipe = Pipeline(pipeline_name="control_flow")
-pipe.set_steps([
-    score,
-    Condition("score > 0.8", true_steps=[], false_steps=[]),
-])
-```
+WPipe v2.2.0 exporta 4 bloques de control componibles en el nivel superior. 👇
 
 ---
-3/3 Código abierto MIT · 4 native control-flow blocks · 30 example directories
+2/3 Condition, For, Parallel y Background:
+
+from wpipe import Pipeline, Condition, step
+@step(name="s")
+def s(c): return {"score": 0.9}
+@step(name="ok")
+def ok(c): return {"ok": True}
+Pipeline(pipeline_name="cf").set_steps([s, Condition("score>0.8", [ok])]).run({})
+
+---
+3/3 MIT · Python >=3.9 · Usa bucles For acotados y alcance single-node.
+
+¿Cómo mantienes testeables las ramificaciones y jobs en Python?
+
+Prueba en 10s: pip install wpipe
 ⭐ https://github.com/wisrovi/wpipe
-📦 pip install wpipe
 
-#Python #WorkflowAutomation #CleanCode #OpenSource #WisroviSuite
+#Python #OpenSource #WisroviSuite
