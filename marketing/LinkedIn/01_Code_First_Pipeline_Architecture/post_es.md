@@ -1,15 +1,15 @@
-# Deja de pegar scripts con cron: pipelines code-first en Python con wpipe
+Deja de pegar scripts con cron.
 
-La mayoría de automatizaciones en Python empiezan como un script de 30 líneas y acaban en código espagueti imposible de depurar.
+La mayoría de automatizaciones en Python empiezan como un script de 30 líneas y acaban en código espagueti imposible de depurar, mientras que levantar Airflow o Celery + Redis es excesivo para microservicios y servicios embebidos.
 
-Los scripts lineales carecen de trazabilidad, límites de pasos y contratos de contexto, mientras que Airflow es excesivo para servicios embebidos. wpipe v2.2.0 modela flujos como funciones Python puras decoradas con @step dentro de un orquestador Pipeline con carga perezosa.
+Con wpipe v2.2.0 (Python >=3.9, licencia MIT), obtienes orquestación code-first sin necesidad de un broker de mensajes externo:
 
-Capacidades verificadas (Día 01):
-- Python puro >=3.9 bajo licencia MIT y sin necesidad de broker externo.
-- Lazy loading mediante _LAZY_MAP para diferir módulos pesados hasta su uso.
-- Flujo predecible de contexto entre cada @step decorado.
+• Arquitectura con carga perezosa (_LAZY_MAP difiere módulos pesados como Rich, Tqdm y Psutil hasta su uso real)
+• Pool de conexiones SQLite WAL thread-safe (reducción documentada de ~300ms a <15ms en v2.1.2)
+• Propagación verificada de contexto dict entre funciones @step (con CheckpointManager y bloques Condition/Parallel integrados)
 
-```python
+Ejemplo mínimo verificado:
+
 from wpipe import Pipeline, step
 
 @step(name="extract")
@@ -23,11 +23,14 @@ def transform(ctx):
 pipe = Pipeline(pipeline_name="etl_core")
 pipe.set_steps([extract, transform])
 print(pipe.run({}))
-```
+# -> {'_pipeline_start_time': '...', 'items': [1, 2, 3], 'total': 6}
 
-Revisa la guía técnica adjunta de 7 diapositivas (`companion_es.pdf`).
+Desliza la guía técnica adjunta de 7 diapositivas para ver la arquitectura, los trade-offs reales (enfoque single-node/embebido frente a clústeres Kubernetes) y benchmarks.
 
-GitHub: https://github.com/wisrovi/wpipe
-PyPI: https://pypi.org/project/wpipe/
+¿Dónde trazas la línea entre un script con cron y un orquestador distribuido en tus servicios Python?
 
-#Python #OpenSource #SoftwareArchitecture #DataEngineering #WisroviSuite
+Pruébalo en 10 segundos: pip install wpipe
+Código fuente y 30 suites de ejemplo: https://github.com/wisrovi/wpipe
+Más notas de ingeniería: https://wisrovi.dev
+
+#Python #OpenSource #ArquitecturaSoftware #DataEngineering #WisroviSuite
