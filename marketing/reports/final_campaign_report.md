@@ -24,24 +24,19 @@ Se ha construido un ecosistema completo de marketing multicanal, bilingüe (**EN
 - **X (Twitter):** 12 días × 2 idiomas (24 micro-hilos de 3 tuits).
 - **Indie Hackers:** 12 días × 2 idiomas (24 posts orientados a *builders*).
 
-## E. Recursos
-- 24 PDFs A6 (`companion_en.pdf`, `companion_es.pdf`), 2 SVGs (`wpipe_logo.svg`, `wpipe_architecture.svg`), 4 guiones 4-actos (`ep01`–`ep04`), subtítulos `.srt` y metadatos `.youtube.json`.
+## E. Recursos Audiovisuales (Serie Completa 40 Episodios / 80 MP4s)
+- **40 episodios en 5 temporadas** (`ep01`–`ep40`): **40 vídeos horizontales 16:9** (`1920x1080`, `marketing/YouTube/`) + **40 Shorts verticales 9:16** (`1080x1920`, `marketing/Shorts/`), `H.264 Main@4.0 yuv420p` + `AAC 44.1 kHz` normalizado a `-14 LUFS`, 2 voces XTTS-v2 (`CO-HOST` + `ARQUITECTO`), música dinámica de 4 actos, Foley limpio, capturas reales (`arch_diagram.png`, `wpipe_portal.png`), subtítulos `.es.srt` y metadatos `.youtube.json` separados por formato.
+- **Tribunal de 6 Críticos (Unanimidad >= 8.0 en las 5 temporadas):**
+  - Temporada 1 (`Ep 01–08`): `9.30 / 10` (`APPROVED`, commit `3eece5e`)
+  - Temporada 2 (`Ep 09–16`): `9.45 / 10` (`APPROVED`, commit `78199aa`)
+  - Temporada 3 (`Ep 17–24`): `9.47 / 10` (`APPROVED`, commit `9e2e2b1`)
+  - Temporada 4 (`Ep 25–32`): `9.43 / 10` (`APPROVED`, commit `df3a5a8`)
+  - Temporada 5 (`Ep 33–40`): `9.53 / 10` (`APPROVED`)
+- **Calendario:** `marketing/media/YOUTUBE_SHORTS_SCHEDULE.csv` con **40 / 40 episodios en estado `APPROVED`** (`2027-01-04` al `2027-02-12`, `16:30 CET`).
 
-## F. Calidad (Tribunal de Seis Críticos)
-- **Promedio:** `9.15 / 10` (`Truthfulness: 9.5`, `Community Fit: 9.0`, `Virality: 8.8`, `Lead Capture: 9.2`, `Innovation: 9.1`, `Personal Brand: 9.3`).
-- Todas las piezas textuales/PDF cumplen `>= 8.0`.
-
-## G. Git
-- **Rama:** `DEV-WSRV/marketing` (sin modificar código de producción ni archivos `index.html` previos no relacionados).
-- **Staging selectivo:** Solo archivos bajo `marketing/`.
-
-## H. Calendario
-- Ventana `2027-01-04` al `2027-01-15`: `09:30 CET` (**EN**) / `16:30 CET` (**ES**).
-- 144 piezas en estado `APPROVED` listas para carga progresiva respetando cooldowns (`600s`–`1200s` y máx. 1 post/24h en Reddit).
-
-## I. Incidencias
-1. `ffmpeg`, `ffprobe` y `edge-tts` no están instalados en el sistema actual → renderizado `.mp4` marcado como `BLOCKED` en `YOUTUBE_SHORTS_SCHEDULE.csv` y `campaign_state.json`.
-2. `benchmark_decorators()` en `phase2_benchmarks.py` arrojó `TypeError` → registrado como `EV-012` sin alterar código fuente.
+## I. Incidencias Resueltas
+1. `ffmpeg 6.1.1`, `ffprobe` y `coqui-tts[codec]` (XTTS-v2) instalados en `/home/wisrovi/.venvs/xtts`; los 40 episodios (80 MP4s) fueron renderizados, validados con `ffprobe`, aprobados por los 6 críticos y subidos a `origin DEV-WSRV/marketing`.
+2. `benchmark_decorators()` en `phase2_benchmarks.py#L90` (`TypeError`) documentado honestamente como `EV-012` y cubierto en el Episodio 39 sin alterar el código fuente.
 
 ## J. Pendientes (Requieren Entorno / Intervención Humana)
 1. Instalar `ffmpeg` y `edge-tts` si se desea renderizar los `.mp4` de `ep01`–`ep04` y validar con `ffprobe`.

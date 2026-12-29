@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,001
+¿Cómo orquestas tareas en una Raspberry Pi o nodo edge sin RAM?
+
+2
+00:00:07,001 --> 00:00:18,835
+Aplicamos lo visto en Ep. 33-36 a hardware con recursos limitados.
+
+3
+00:00:18,835 --> 00:00:25,419
+_LAZY_MAP difiere módulos pesados y SQLite WAL opera sin brokers externos.
+
+4
+00:00:25,419 --> 00:00:36,457
+pip install wpipe  |  Ep. 38/40: Caso real en Scraping Resiliente

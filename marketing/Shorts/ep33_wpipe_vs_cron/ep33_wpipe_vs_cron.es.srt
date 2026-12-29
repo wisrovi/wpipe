@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,700
+¿Cuándo deja de ser suficiente un script de 30 líneas con cron?
+
+2
+00:00:05,700 --> 00:00:11,079
+Arranca Temporada 5: comparativas honestas y casos reales.
+
+3
+00:00:11,079 --> 00:00:17,856
+Cron no tiene checkpoints ni WAL; WPipe añade resiliencia en 1 pip install.
+
+4
+00:00:17,856 --> 00:00:29,640
+pip install wpipe  |  Ep. 34/40: WPipe vs Apache Airflow

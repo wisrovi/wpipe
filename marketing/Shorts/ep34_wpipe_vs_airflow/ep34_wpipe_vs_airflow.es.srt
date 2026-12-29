@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,839
+¿Necesitas Airflow entero para orquestar un microservicio Python?
+
+2
+00:00:05,839 --> 00:00:13,160
+En Ep. 33 superamos a cron; hoy comparamos frente a Apache Airflow.
+
+3
+00:00:13,160 --> 00:00:20,587
+Airflow brilla en batch multi-nodo; WPipe evita Postgres/Redis en single-node.
+
+4
+00:00:20,587 --> 00:00:35,166
+pip install wpipe  |  Ep. 35/40: WPipe vs Celery + Redis

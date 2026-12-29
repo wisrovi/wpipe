@@ -6,15 +6,18 @@
   "last_processed_piece": "WPIPE-0027",
   "approved_pieces": 27,
   "pending_pieces": 117,
-  "blocked_pieces": 4,
+  "blocked_pieces": 0,
+  "video_series_status": "ALL_40_EPISODES_80_MP4S_APPROVED_AND_PUSHED",
+  "video_episodes_approved": 40,
+  "video_episodes_total": 40,
   "errors": [
     {
       "date": "2026-12-28T17:21:20",
       "component": "video_render",
-      "description": "ffmpeg, ffprobe, and edge-tts are not installed in host environment",
+      "description": "ffmpeg, ffprobe, and edge-tts were initially not installed in host environment",
       "cause": "Missing system audiovisual binaries",
-      "corrective_action": "Generated 4 complete 4-act scripts, .srt subtitles, and .youtube.json metadata; marked .mp4 rendering as BLOCKED pending ffmpeg/edge-tts.",
-      "result": "Scripts & metadata ready; binary rendering deferred"
+      "corrective_action": "Installed ffmpeg 6.1.1 / ffprobe and Coqui XTTS-v2 studio 2-voice pipeline; rendered and 6-critic approved all 40 episodes (80 MP4s).",
+      "result": "RESOLVED"
     }
   ],
   "retries": 0,

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,073
+¿Qué aporta WPipe frente a Prefect o Dagster en proyectos ligeros?
+
+2
+00:00:06,073 --> 00:00:11,037
+Cerramos comparativas enfrentando huella operativa y modelo mental.
+
+3
+00:00:11,037 --> 00:00:19,904
+Dashboard FastAPI 100% local sin servidor cloud ni daemon externo.
+
+4
+00:00:19,904 --> 00:00:30,717
+pip install wpipe  |  Ep. 37/40: Caso real en Edge e IoT

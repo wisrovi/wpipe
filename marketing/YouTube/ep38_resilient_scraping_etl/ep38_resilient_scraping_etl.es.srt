@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:13,914
+¿Te bloquean una petición a mitad de un scraping de 10.000 URLs?
+
+2
+00:00:13,914 --> 00:00:22,131
+Combinamos ParallelExecutor (3.9x), retries y CheckpointManager.
+
+3
+00:00:22,131 --> 00:00:30,806
+Paralelismo I/O + reintentos con backoff + reanudación por checkpoint.
+
+4
+00:00:30,806 --> 00:00:43,241
+pip install wpipe  |  Ep. 39/40: Transparencia QA y Benchmarks

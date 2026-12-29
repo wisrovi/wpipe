@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,351
+¿40 episodios de Python real: listo para reemplazar tus scripts cron?
+
+2
+00:00:06,351 --> 00:00:13,223
+Llegamos al final de la serie WPipe v2.2.0 con todo lo necesario para empezar.
+
+3
+00:00:13,223 --> 00:00:22,229
+pip install wpipe: licencia MIT, 30 suites de ejemplo y dashboard integrado.
+
+4
+00:00:22,229 --> 00:00:33,043
+pip install wpipe  |  Serie completa en github.com/wisrovi/wpipe

@@ -1,0 +1,34 @@
+{
+  "episode": "Serie WPipe  |  T5 · Ep. 37/40",
+  "youtube_title": "Caso Real: Pipelines en Edge e IoT (Serie WPipe  |  T5 · Ep. 37/40) #Shorts",
+  "cohost_voice": "Sofia Hellen",
+  "primary_voice": "Arquitecto (XTTS-v2 Studio)",
+  "evidence_ids": "EV-003, EV-004, EV-009",
+  "tags": [
+    "python",
+    "wpipe",
+    "orchestration",
+    "opensource",
+    "Shorts"
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "ACTO 1  |  HOOK"
+    },
+    {
+      "time": "00:07",
+      "title": "ACTO 2  |  RECAP & CONTEXTO"
+    },
+    {
+      "time": "00:18",
+      "title": "ACTO 3  |  SOLUCIÓN & DATOS"
+    },
+    {
+      "time": "00:25",
+      "title": "ACTO 4  |  PRUEBA & SIGUIENTE"
+    }
+  ],
+  "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe",
+  "render_status": "RENDERED_STUDIO_XTTS_2VOICE"
+}

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,647
+¿Pagas un servidor Redis solo para encadenar 4 pasos en Python?
+
+2
+00:00:05,647 --> 00:00:13,074
+Tras comparar con Airflow (Ep. 34), analizamos Celery + Redis.
+
+3
+00:00:13,074 --> 00:00:23,051
+Celery exige broker externo y carece de Condition/CheckpointManager nativos.
+
+4
+00:00:23,051 --> 00:00:34,888
+pip install wpipe  |  Ep. 36/40: WPipe vs Prefect y Dagster
