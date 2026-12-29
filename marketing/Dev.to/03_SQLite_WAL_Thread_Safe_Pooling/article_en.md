@@ -4,30 +4,51 @@ published: false
 tags:
   - python
   - sqlite
-  - performance
+  - opensource
   - architecture
 ---
 
-# How wpipe eliminated 'database is locked' and cut SQLite overhead from ~300ms to <15ms
+Running concurrent Python pipelines on SQLite usually ends in one infamous exception: `OperationalError: database is locked`.
 
-Using SQLite in concurrent Python pipelines usually ends in one infamous exception: OperationalError: database is locked.
+Opening a fresh SQLite connection per step with default `DELETE` journaling triggers write-lock contention and `~300ms` of commit overhead per run.
+
+## The Solution (`wpipe` v2.2.0, MIT)
+
+In `wpipe/__init__.py`, `wpipe` patches `WSQLite` with a thread-safe `RLock` pool, `atexit` cleanup, a single final commit, and four tuned PRAGMAs (`journal_mode=WAL`, `synchronous=OFF`, `cache_size=-10000`, `busy_timeout=60000`).
+
+### Install
 
 ```bash
 pip install wpipe
 ```
 
+### Runnable Example
+
+Pass `tracking_db` to `Pipeline`—no manual PRAGMA boilerplate required:
+
 ```python
-# Inside wpipe/__init__.py connection pool
-conn.execute("PRAGMA journal_mode=WAL")
-conn.execute("PRAGMA synchronous=OFF")
-conn.execute("PRAGMA cache_size=-10000")
-conn.execute("PRAGMA busy_timeout=60000")
+from wpipe import Pipeline, step
+
+@step(name="extract")
+def extract(ctx):
+    return {"records": 1200}
+
+@step(name="transform")
+def transform(ctx):
+    return {"clean_records": ctx["records"] - 5}
+
+pipe = Pipeline(pipeline_name="wal_tracked", tracking_db="runs.db")
+pipe.set_steps([extract, transform])
+print(pipe.run({}))
 ```
 
-### Why this matters
-- Documented latency drop from ~300ms to <15ms in v2.1.2.
-- Automatic connection cleanup registered via atexit.
-- Zero external Redis or Postgres required for execution tracking.
-- Verified metric: `~300ms -> <15ms (v2.1.2) · PRAGMA journal_mode=WAL`
+## 4 Architectural Differentiators
 
-Repository: https://github.com/wisrovi/wpipe
+1. **Verified latency drop (`CHANGELOG v2.1.2`):** Single final commit, `PRAGMA synchronous=OFF`, and lazy loading cut execution overhead from `~300ms` to `<15ms`.
+2. **Thread-safe `RLock` pool + `atexit` teardown:** Reuses connections safely across concurrent steps and cleans up automatically on exit.
+3. **Zero external broker tax:** Local execution tracking works on `SQLite` + `wsqlite>=0.1.0` without provisioning Redis or Postgres.
+4. **Honest durability boundary:** `PRAGMA synchronous=OFF` trades OS power-loss durability for `<15ms` throughput—ideal for single-node telemetry and restartable pipelines; use PostgreSQL for distributed ACID workloads.
+
+How are you avoiding SQLite lock contention in your concurrent Python services?
+
+**Repository (MIT, 30 example suites):** https://github.com/wisrovi/wpipe
