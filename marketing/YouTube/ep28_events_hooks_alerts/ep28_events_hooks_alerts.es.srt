@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,796
+¿Quieres disparar alertas automáticas solo cuando una métrica cae?
+
+2
+00:00:05,796 --> 00:00:11,879
+Con métricas exportables (Ep. 27), hoy reaccionamos en tiempo real.
+
+3
+00:00:11,879 --> 00:00:19,403
+Soporte nativo de eventos pre/post y alertas configurables en 09_alerts y 23_events.
+
+4
+00:00:19,403 --> 00:00:30,205
+pip install wpipe  |  Ep. 29/40: Configuración declarativa en YAML

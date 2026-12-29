@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,308
+¿Necesitas reportar estado de ejecución hacia una API central?
+
+2
+00:00:06,308 --> 00:00:14,386
+WPipe incluye cliente de API y registro de workers en wpipe/api_client.
+
+3
+00:00:14,386 --> 00:00:24,363
+Conecta ejecuciones locales con APIs externas vía requests>=2.31.0.
+
+4
+00:00:24,363 --> 00:00:35,123
+pip install wpipe  |  Ep. 32/40: Logging estructurado con Loguru

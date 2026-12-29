@@ -1,0 +1,33 @@
+{
+  "episode": "Serie WPipe  |  T4 · Ep. 26/40",
+  "youtube_title": "Métricas y Severidad con PipelineTracker (Serie WPipe  |  T4 · Ep. 26/40)",
+  "cohost_voice": "Ana Florence",
+  "primary_voice": "Arquitecto (XTTS-v2 Studio)",
+  "evidence_ids": "EV-003, EV-009",
+  "tags": [
+    "python",
+    "wpipe",
+    "orchestration",
+    "opensource"
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "ACTO 1  |  HOOK"
+    },
+    {
+      "time": "00:05",
+      "title": "ACTO 2  |  RECAP & CONTEXTO"
+    },
+    {
+      "time": "00:14",
+      "title": "ACTO 3  |  SOLUCIÓN & DATOS"
+    },
+    {
+      "time": "00:20",
+      "title": "ACTO 4  |  PRUEBA & SIGUIENTE"
+    }
+  ],
+  "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe",
+  "render_status": "RENDERED_STUDIO_XTTS_2VOICE"
+}

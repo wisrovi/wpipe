@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,049
+¿Sigues usando print() para depurar pipelines en producción?
+
+2
+00:00:05,049 --> 00:00:09,405
+Cerramos Temporada 4 con logging estructurado y progreso visual.
+
+3
+00:00:09,405 --> 00:00:18,219
+new_logger() combina loguru>=0.7.0 con barras Rich cargadas bajo demanda.
+
+4
+00:00:18,219 --> 00:00:33,907
+pip install wpipe  |  Ep. 33/40 (T5): WPipe vs Cron en producción

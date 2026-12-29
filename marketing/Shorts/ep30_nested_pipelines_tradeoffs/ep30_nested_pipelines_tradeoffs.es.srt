@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,546
+¿Conviene anidar sub-pipelines para todo? Te enseño el benchmark.
+
+2
+00:00:07,546 --> 00:00:15,485
+Tras YAML (Ep. 29), analizamos NestedPipelineStep con datos reales.
+
+3
+00:00:15,485 --> 00:00:25,974
+NestedPipelineStep modulariza etapas, pero phase2_benchmarks.py mide overhead en no-ops.
+
+4
+00:00:25,974 --> 00:00:37,705
+pip install wpipe  |  Ep. 31/40: Integración de APIs y Workers Remotos

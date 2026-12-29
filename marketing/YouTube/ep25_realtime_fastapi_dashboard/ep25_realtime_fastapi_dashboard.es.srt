@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,881
+¿Pagas un SaaS solo para ver si tus pipelines locales terminaron?
+
+2
+00:00:05,881 --> 00:00:13,255
+Arranca Temporada 4: observabilidad local 100% propia con FastAPI.
+
+3
+00:00:13,255 --> 00:00:20,128
+start_dashboard() levanta UI web local sobre tu SQLite WAL; 14 ejemplos.
+
+4
+00:00:20,128 --> 00:00:30,707
+pip install wpipe  |  Ep. 26/40: Trazabilidad con PipelineTracker

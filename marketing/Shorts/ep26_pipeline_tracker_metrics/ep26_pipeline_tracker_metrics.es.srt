@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,103
+¿Sabes cuánto tarda cada paso de tu flujo en producción?
+
+2
+00:00:05,103 --> 00:00:14,045
+El dashboard de Ep. 25 se alimenta de PipelineTracker, Metric y Severity.
+
+3
+00:00:14,045 --> 00:00:20,918
+Registra métricas por ejecución y niveles de severidad sin servicios externos.
+
+4
+00:00:20,918 --> 00:00:40,969
+pip install wpipe  |  Ep. 27/40: Exportación JSON y CSV con PipelineExporter

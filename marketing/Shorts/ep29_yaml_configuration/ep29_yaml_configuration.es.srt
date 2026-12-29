@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,273
+¿Hardcodeas parámetros de entorno dentro del código del pipeline?
+
+2
+00:00:05,273 --> 00:00:12,743
+Tras hooks y alertas (Ep. 28), externalizamos parámetros con PyYAML.
+
+3
+00:00:12,743 --> 00:00:19,285
+examples/11_config/ incluye 9 patrones de lectura, validación y env vars.
+
+4
+00:00:19,285 --> 00:00:30,557
+pip install wpipe  |  Ep. 30/40: Composición anidada y su overhead real
