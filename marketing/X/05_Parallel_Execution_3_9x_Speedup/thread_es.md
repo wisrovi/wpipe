@@ -1,22 +1,28 @@
-🧵 1/3 Aceleración verificada de 3.9x en I/O + fallback automático Proceso a Hilo en wpipe
+### Tweet 1/3
+El multiprocesamiento en Python va genial hasta que PicklingError: Can't pickle local object tumba tu pipeline en producción.
 
-El multiprocesamiento en Python es genial hasta que 'Can't pickle local object' tumba tu pipeline en producción.
+wpipe (v2.2.0, MIT) une ParallelExecutor con fallback automático en Pipeline. 🧵
 
----
-2/3 ParallelExecutor de wpipe logró 3.9x de aceleración verificada (2.00s -> 0.51s) en 4 tareas I/O de 0.5s e incluye fallback automático Proceso->Hilo (v2.1.4).
-
-```python
+### Tweet 2/3
+import time
 from wpipe.parallel import ExecutionMode, ParallelExecutor
 
-executor = ParallelExecutor(max_workers=4)
-for i in range(4):
-    executor.add_step(f"task_{i}", io_task, mode=ExecutionMode.IO_BOUND)
-results = executor.execute({})
-```
+def io_task(d):
+    time.sleep(0.5)
+    return {"ok": True}
 
----
-3/3 Código abierto MIT · 3.9x verified speedup (2.00s -> 0.51s)
-⭐ https://github.com/wisrovi/wpipe
-📦 pip install wpipe
+ex = ParallelExecutor(max_workers=4)
+ex.add_step("t", io_task, mode=ExecutionMode.IO_BOUND)
+ex.execute({})
 
-#Python #Concurrency #Performance #Parallelism #WisroviSuite
+3.9x en I/O (2.00s -> 0.51s).
+
+### Tweet 3/3
+Pipeline._execute_parallel hace fallback a ThreadPoolExecutor con objetos no picklables (los pasos CPU en fallback comparten el GIL).
+
+pip install wpipe
+
+¿Cómo evitas caídas por PicklingError?
+https://github.com/wisrovi/wpipe
+
+#Python #Concurrency #WisroviSuite
