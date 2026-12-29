@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,777
+¿OperationalError: database is locked cada vez que paralelizas?
+
+2
+00:00:06,777 --> 00:00:12,669
+Arranca Temporada 2: resiliencia local sin levantar Redis ni Postgres.
+
+3
+00:00:12,669 --> 00:00:19,029
+Pool RLock + PRAGMA journal_mode=WAL + busy_timeout=60000 en __init__.py.
+
+4
+00:00:19,029 --> 00:00:31,784
+pip install wpipe  |  Ep. 10/40: De ~300ms a <15ms en SQLite

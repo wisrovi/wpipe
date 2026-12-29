@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,460
+¿Una petición HTTP sin timeout ha dejado tu worker colgado toda la noche?
+
+2
+00:00:07,460 --> 00:00:14,471
+Tras filtrar excepciones (Ep. 13), hoy ponemos reloj límite a cada paso.
+
+3
+00:00:14,471 --> 00:00:22,635
+timeout_sync, timeout_async, TaskTimer y PipelineTimeoutError integrados.
+
+4
+00:00:22,635 --> 00:00:33,491
+pip install wpipe  |  Ep. 15/40: Tracebacks forenses al código de usuario

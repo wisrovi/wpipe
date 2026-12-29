@@ -1,0 +1,33 @@
+{
+  "episode": "Serie WPipe  |  T2 · Ep. 11/40",
+  "youtube_title": "Checkpoints Inteligentes ante Caídas (Serie WPipe  |  T2 · Ep. 11/40)",
+  "cohost_voice": "Claribel Dervla",
+  "primary_voice": "Arquitecto (XTTS-v2 Studio)",
+  "evidence_ids": "EV-009, EV-010",
+  "tags": [
+    "python",
+    "wpipe",
+    "orchestration",
+    "opensource"
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "ACTO 1  |  HOOK"
+    },
+    {
+      "time": "00:05",
+      "title": "ACTO 2  |  RECAP & CONTEXTO"
+    },
+    {
+      "time": "00:13",
+      "title": "ACTO 3  |  SOLUCIÓN & DATOS"
+    },
+    {
+      "time": "00:19",
+      "title": "ACTO 4  |  PRUEBA & SIGUIENTE"
+    }
+  ],
+  "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe",
+  "render_status": "RENDERED_STUDIO_XTTS_2VOICE"
+}

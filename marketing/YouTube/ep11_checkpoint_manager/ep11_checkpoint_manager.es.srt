@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,657
+¿Falla el paso 9 de un ETL de 2 horas y empiezas desde el 1?
+
+2
+00:00:05,657 --> 00:00:13,778
+Con WAL a <15ms (Ep. 10), hoy guardamos estado recuperable por paso.
+
+3
+00:00:13,778 --> 00:00:19,253
+CheckpointManager guarda estado en SQLite y tolera referencias circulares.
+
+4
+00:00:19,253 --> 00:00:30,387
+pip install wpipe  |  Ep. 12/40: Reintentos con backoff exponencial

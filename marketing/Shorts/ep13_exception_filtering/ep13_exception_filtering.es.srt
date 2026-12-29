@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,044
+¿Reintentas errores de validación que nunca van a funcionar?
+
+2
+00:00:07,044 --> 00:00:14,653
+No todo fallo merece retry (Ep. 12); hoy filtramos excepciones transitorias.
+
+3
+00:00:14,653 --> 00:00:22,357
+retry_on_exceptions limita reintentos a fallos temporales y falla rápido en fatales.
+
+4
+00:00:22,357 --> 00:00:33,587
+pip install wpipe  |  Ep. 14/40: Timeouts reales con TaskTimer

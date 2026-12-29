@@ -194,19 +194,19 @@ def write_episode_metadata(ep: dict, timings: list[tuple[float, float]]) -> None
         srt_lines.append(f"{idx}\n{_fmt_srt_time(s)} --> {_fmt_srt_time(e)}\n{headline}\n")
         chapters.append({"time": f"{int(s // 60):02d}:{int(s % 60):02d}", "title": label})
 
-    meta = {
-        "episode": ep["ep_badge"],
-        "youtube_title": f"{ep['title']} ({ep['ep_badge']}) #Shorts",
-        "cohost_voice": ep["cohost"],
-        "primary_voice": "Arquitecto (XTTS-v2 Studio)",
-        "evidence_ids": ep["evidence"],
-        "tags": ["python", "wpipe", "orchestration", "opensource", "Shorts"],
-        "chapters": chapters,
-        "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe | Autor: https://wisrovi.dev",
-        "render_status": "RENDERED_STUDIO_XTTS_2VOICE",
-    }
-    for folder in [ROOT / "YouTube" / slug, ROOT / "Shorts" / slug]:
+    for folder, is_shorts in [(ROOT / "YouTube" / slug, False), (ROOT / "Shorts" / slug, True)]:
         folder.mkdir(parents=True, exist_ok=True)
+        meta = {
+            "episode": ep["ep_badge"],
+            "youtube_title": f"{ep['title']} ({ep['ep_badge']}) #Shorts" if is_shorts else f"{ep['title']} ({ep['ep_badge']})",
+            "cohost_voice": ep["cohost"],
+            "primary_voice": "Arquitecto (XTTS-v2 Studio)",
+            "evidence_ids": ep["evidence"],
+            "tags": ["python", "wpipe", "orchestration", "opensource", "Shorts"] if is_shorts else ["python", "wpipe", "orchestration", "opensource"],
+            "chapters": chapters,
+            "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe",
+            "render_status": "RENDERED_STUDIO_XTTS_2VOICE",
+        }
         (folder / f"{slug}.es.srt").write_text("\n".join(srt_lines), encoding="utf-8")
         (folder / f"{slug}.youtube.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
 

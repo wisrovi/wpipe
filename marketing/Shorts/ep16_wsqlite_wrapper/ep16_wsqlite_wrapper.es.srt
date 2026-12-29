@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,628
+¿Escribes SQL manual solo para guardar resultados de tu pipeline?
+
+2
+00:00:06,628 --> 00:00:13,213
+Cerramos Temporada 2 viendo cómo WPipe integra wsqlite de serie.
+
+3
+00:00:13,213 --> 00:00:21,333
+Wsqlite y SQLite comparten el ecosistema WAL para guardar salidas tipadas.
+
+4
+00:00:21,333 --> 00:00:39,187
+pip install wpipe  |  Ep. 17/40 (T3): Aceleración verificada 3.9x en paralelo

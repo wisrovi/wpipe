@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,351
+¿Un microcorte de red de 2 segundos tumba todo tu batch nocturno?
+
+2
+00:00:06,351 --> 00:00:14,429
+Tras CheckpointManager (Ep. 11), hoy blindamos llamadas externas con retries.
+
+3
+00:00:14,429 --> 00:00:21,152
+Pipeline configura max_retries y retry_delay; 9 ejemplos en examples/08_retry/.
+
+4
+00:00:21,152 --> 00:00:31,635
+pip install wpipe  |  Ep. 13/40: Filtrado selectivo de excepciones

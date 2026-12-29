@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,777
+¿Por qué tus pipelines locales tardan 300ms antes de hacer nada?
+
+2
+00:00:06,777 --> 00:00:18,099
+En Ep. 9 activamos WAL; hoy vemos cómo v2.1.2 bajó el overhead a <15ms.
+
+3
+00:00:18,099 --> 00:00:24,918
+Commit único al finalizar + PRAGMA synchronous=OFF + cache_size=-10000.
+
+4
+00:00:24,918 --> 00:00:38,419
+pip install wpipe  |  Ep. 11/40: Reanudar tras fallos con CheckpointManager
