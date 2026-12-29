@@ -205,7 +205,7 @@ RAW_EPISODES = [
      "Cerramos Temporada 3 combinando ResourceMonitor con límites RLIMIT_AS.",
      "wpipe.ram exporta memory_limit_decorator para fijar techo de RAM en Linux.",
      "Ep. 25/40 (T4): Dashboard web en tiempo real",
-     ["from wpipe.ram import memory_limit_decorator", "@memory_limit_decorator(percentage=80)", "def heavy_step(ctx):", "    return {'done': True}"],
+     ["from wpipe.ram import memory_limit_decorator", "@memory_limit_decorator(percentage=0.8)", "def heavy_step(ctx):", "    return {'done': True}"],
      "memory_limit_decorator (Linux RLIMIT_AS)  |  wpipe.ram", "EV-003"),
 
     # SEASON 4: Observabilidad, Dashboard & Ecosistema (Ep 25-32)
@@ -279,7 +279,7 @@ RAW_EPISODES = [
      "Arranca Temporada 5: comparativas honestas y casos reales.",
      "Cron no tiene checkpoints ni WAL; WPipe añade resiliencia en 1 pip install.",
      "Ep. 34/40: WPipe vs Apache Airflow",
-     ["# Cron + try/except -> sin estado ante caída a las 3 AM", "# WPipe -> CheckpointManager + SQLite WAL <15ms"],
+     ["from wpipe import Pipeline, CheckpointManager", "ckpt = CheckpointManager(db_path='cron.db')", "pipe = Pipeline(pipeline_name='cron_job', tracking_db='cron.db')"],
      "Zero-Broker vs Cron  |  pip install wpipe", "EV-004, EV-005, EV-009"),
 
     ("ep34_wpipe_vs_airflow", "T5 · Ep. 34/40", "WPipe vs Apache Airflow",
@@ -287,7 +287,7 @@ RAW_EPISODES = [
      "En Ep. 33 superamos a cron; hoy comparamos frente a Apache Airflow.",
      "Airflow brilla en batch multi-nodo; WPipe evita Postgres/Redis en single-node.",
      "Ep. 35/40: WPipe vs Celery + Redis",
-     ["# Airflow -> Scheduler + Webserver + Metadata DB", "# WPipe -> Embebido en tu app Python (MIT)"],
+     ["from wpipe import Pipeline, step", "@step(name='etl')", "def etl(ctx): return {'rows': 500}", "Pipeline(pipeline_name='local_etl').set_steps([etl]).run({})"],
      "Single-Node Embebido vs Multi-Nodo  |  Trade-off honesto", "EV-001, EV-002"),
 
     ("ep35_wpipe_vs_celery_redis", "T5 · Ep. 35/40", "WPipe vs Celery + Redis",
@@ -295,7 +295,7 @@ RAW_EPISODES = [
      "Tras comparar con Airflow (Ep. 34), analizamos Celery + Redis.",
      "Celery exige broker externo y carece de Condition/CheckpointManager nativos.",
      "Ep. 36/40: WPipe vs Prefect y Dagster",
-     ["# Celery -> Broker Redis/RabbitMQ obligatorio", "# WPipe -> SQLite WAL + Condition + Parallel en 1 paquete"],
+     ["from wpipe import Pipeline, Parallel", "pipe = Pipeline(pipeline_name='no_redis')", "pipe.set_steps([Parallel(steps=[fn_a, fn_b])])", "# SQLite WAL + Condition + Parallel sin broker Redis"],
      "Cero Broker Externo  |  SQLite WAL Pool", "EV-002, EV-004, EV-009"),
 
     ("ep36_wpipe_vs_prefect_dagster", "T5 · Ep. 36/40", "WPipe vs Prefect y Dagster",
@@ -303,7 +303,7 @@ RAW_EPISODES = [
      "Cerramos comparativas enfrentando huella operativa y modelo mental.",
      "Dashboard FastAPI 100% local sin servidor cloud ni daemon externo.",
      "Ep. 37/40: Caso real en Edge e IoT",
-     ["# Prefect/Dagster -> Daemons/Cloud UI", "# WPipe -> start_dashboard() local + SQLite WAL"],
+     ["from wpipe import start_dashboard", "start_dashboard(db_path='pipe.db', port=8035)", "# UI local FastAPI sin servidor cloud ni daemon externo"],
      "100% Local & Portable  |  Sin dependencia Cloud", "EV-001, EV-009"),
 
     ("ep37_edge_iot_use_case", "T5 · Ep. 37/40", "Caso Real: Pipelines en Edge e IoT",
@@ -311,7 +311,7 @@ RAW_EPISODES = [
      "Aplicamos lo visto en Ep. 33-36 a hardware con recursos limitados.",
      "_LAZY_MAP difiere módulos pesados y SQLite WAL opera sin brokers externos.",
      "Ep. 38/40: Caso real en Scraping Resiliente",
-     ["# Ideal en single-node/edge: cero Redis, cero Docker Compose extra", "# ResourceMonitor controla RAM/CPU por ejecución"],
+     ["from wpipe import ResourceMonitor", "with ResourceMonitor('edge_task') as mon:", "    pass  # _LAZY_MAP difiere módulos pesados en Edge/IoT"],
      "Edge & Embedded Ready  |  _LAZY_MAP + WAL", "EV-003, EV-004, EV-009"),
 
     ("ep38_resilient_scraping_etl", "T5 · Ep. 38/40", "Caso Real: Scraping y ETL Resiliente",
@@ -319,7 +319,7 @@ RAW_EPISODES = [
      "Combinamos ParallelExecutor (3.9x), retries y CheckpointManager.",
      "Paralelismo I/O + reintentos con backoff + reanudación por checkpoint.",
      "Ep. 39/40: Transparencia QA y Benchmarks",
-     ["# 3.9x speedup I/O + examples/08_retry + examples/10_checkpointing", "# Reanuda sin perder progreso ni cuotas"],
+     ["from wpipe import Pipeline, CheckpointManager", "ckpt = CheckpointManager(db_path='scrape.db')", "pipe = Pipeline(pipeline_name='scrape', max_retries=3, retry_delay=2.0)"],
      "3.9x I/O + Retries + Checkpoints  |  Verificado", "EV-006, EV-010"),
 
     ("ep39_transparent_qa_benchmarks", "T5 · Ep. 39/40", "QA Transparente: 109 Tests y Bug Conocido",

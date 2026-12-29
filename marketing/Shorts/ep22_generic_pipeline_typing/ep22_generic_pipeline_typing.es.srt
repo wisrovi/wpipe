@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,465
+¿Tu IDE no autocompleta los datos que fluyen por tu pipeline?
+
+2
+00:00:05,465 --> 00:00:13,266
+Complementando PipelineContext (Ep. 21), hoy activamos tipado genérico.
+
+3
+00:00:13,266 --> 00:00:19,808
+GenericPipeline ofrece anotaciones de tipo completas compatibles con mypy.
+
+4
+00:00:19,808 --> 00:00:33,267
+pip install wpipe  |  Ep. 23/40: Monitoreo de RAM y CPU con ResourceMonitor

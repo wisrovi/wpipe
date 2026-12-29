@@ -1,0 +1,33 @@
+{
+  "episode": "Serie WPipe  |  T3 · Ep. 17/40",
+  "youtube_title": "Aceleración Verificada 3.9x I/O-Bound (Serie WPipe  |  T3 · Ep. 17/40)",
+  "cohost_voice": "Sofia Hellen",
+  "primary_voice": "Arquitecto (XTTS-v2 Studio)",
+  "evidence_ids": "EV-006",
+  "tags": [
+    "python",
+    "wpipe",
+    "orchestration",
+    "opensource"
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "ACTO 1  |  HOOK"
+    },
+    {
+      "time": "00:09",
+      "title": "ACTO 2  |  RECAP & CONTEXTO"
+    },
+    {
+      "time": "00:15",
+      "title": "ACTO 3  |  SOLUCIÓN & DATOS"
+    },
+    {
+      "time": "00:25",
+      "title": "ACTO 4  |  PRUEBA & SIGUIENTE"
+    }
+  ],
+  "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe",
+  "render_status": "RENDERED_STUDIO_XTTS_2VOICE"
+}

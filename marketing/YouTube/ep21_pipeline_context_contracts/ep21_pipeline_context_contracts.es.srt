@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,753
+¿Un KeyError en el paso 8 te rompe el flujo por un typo?
+
+2
+00:00:05,753 --> 00:00:12,711
+Tras integrar FastAPI (Ep. 20), hoy blindamos el esquema de datos.
+
+3
+00:00:12,711 --> 00:00:20,277
+PipelineContext usa TypedDict y TypeValidator para validar contratos.
+
+4
+00:00:20,277 --> 00:00:33,224
+pip install wpipe  |  Ep. 22/40: GenericPipeline para tipado estático

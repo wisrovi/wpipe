@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,657
+¿Bloqueas el event loop de FastAPI ejecutando flujos síncronos?
+
+2
+00:00:05,657 --> 00:00:12,744
+En Ep. 19 vimos PipelineAsync; hoy lo integramos en endpoints asíncronos.
+
+3
+00:00:12,744 --> 00:00:24,161
+FastAPI>=0.100 y Uvicorn>=0.23 están en core deps; 9 patrones en 24_microservice.
+
+4
+00:00:24,161 --> 00:00:35,251
+pip install wpipe  |  Ep. 21/40: Contratos de datos con PipelineContext

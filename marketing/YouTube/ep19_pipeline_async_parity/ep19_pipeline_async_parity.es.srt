@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,001
+¿Necesitas ejecutar pasos async nativos sin bloquear el event loop?
+
+2
+00:00:07,001 --> 00:00:15,069
+Tras el paralelismo en Ep. 18, hoy pasamos al event loop asíncrono.
+
+3
+00:00:15,069 --> 00:00:24,865
+PipelineAsync ejecuta corutinas async def nativas con await y tracking_db fijo.
+
+4
+00:00:24,865 --> 00:00:36,425
+pip install wpipe  |  Ep. 20/40: Microservicios FastAPI + Uvicorn

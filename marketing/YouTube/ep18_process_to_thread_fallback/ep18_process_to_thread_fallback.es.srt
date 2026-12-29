@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,404
+¿Multiprocessing explota en producción con locks o generadores?
+
+2
+00:00:06,404 --> 00:00:15,123
+En Ep. 17 vimos el speedup 3.9x; hoy evitamos caídas de serialización.
+
+3
+00:00:15,123 --> 00:00:23,435
+Desde v2.1.4, Parallel hace fallback automático de Procesos a Hilos.
+
+4
+00:00:23,435 --> 00:00:34,291
+pip install wpipe  |  Ep. 19/40: Flujos asíncronos con PipelineAsync

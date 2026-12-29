@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,273
+De 2.00s a 0.51s: 3.9x más rápido en Python sin Celery.
+
+2
+00:00:09,273 --> 00:00:15,122
+Arranca Temporada 3: paralelismo real medido en benchmark reproducible.
+
+3
+00:00:15,122 --> 00:00:25,291
+ParallelExecutor(max_workers=4) con ExecutionMode.IO_BOUND logró 3.9x.
+
+4
+00:00:25,291 --> 00:00:36,659
+pip install wpipe  |  Ep. 18/40: Fallback Proceso a Hilo (sin Can't pickle)

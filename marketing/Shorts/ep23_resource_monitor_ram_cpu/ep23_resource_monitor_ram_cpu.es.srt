@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:08,249
+¿Un paso de datos te dispara la memoria hasta el OOM Killer?
+
+2
+00:00:08,249 --> 00:00:15,773
+Con flujos tipados (Ep. 22), hoy vigilamos recursos por ejecución.
+
+3
+00:00:15,773 --> 00:00:23,520
+ResourceMonitor y ResourceMonitorRegistry rastrean RAM y CPU bajo demanda.
+
+4
+00:00:23,520 --> 00:00:35,859
+pip install wpipe  |  Ep. 24/40: Límites de RAM en Linux con wpipe.ram

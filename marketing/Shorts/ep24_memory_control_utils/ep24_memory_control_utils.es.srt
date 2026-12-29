@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,713
+¿Procesas lotes grandes en Linux y quieres poner techo de RAM por paso?
+
+2
+00:00:06,713 --> 00:00:12,189
+Cerramos Temporada 3 combinando ResourceMonitor con límites RLIMIT_AS.
+
+3
+00:00:12,189 --> 00:00:20,501
+wpipe.ram exporta memory_limit_decorator para fijar techo de RAM en Linux.
+
+4
+00:00:20,501 --> 00:00:33,438
+pip install wpipe  |  Ep. 25/40 (T4): Dashboard web en tiempo real

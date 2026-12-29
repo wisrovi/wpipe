@@ -1,0 +1,33 @@
+{
+  "episode": "Serie WPipe  |  T3 · Ep. 19/40",
+  "youtube_title": "Flujos Asíncronos con PipelineAsync (Serie WPipe  |  T3 · Ep. 19/40)",
+  "cohost_voice": "Claribel Dervla",
+  "primary_voice": "Arquitecto (XTTS-v2 Studio)",
+  "evidence_ids": "EV-009",
+  "tags": [
+    "python",
+    "wpipe",
+    "orchestration",
+    "opensource"
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "ACTO 1  |  HOOK"
+    },
+    {
+      "time": "00:07",
+      "title": "ACTO 2  |  RECAP & CONTEXTO"
+    },
+    {
+      "time": "00:15",
+      "title": "ACTO 3  |  SOLUCIÓN & DATOS"
+    },
+    {
+      "time": "00:24",
+      "title": "ACTO 4  |  PRUEBA & SIGUIENTE"
+    }
+  ],
+  "pinned_comment": "Prueba WPipe en 10s: pip install wpipe — Repo MIT: https://github.com/wisrovi/wpipe",
+  "render_status": "RENDERED_STUDIO_XTTS_2VOICE"
+}
