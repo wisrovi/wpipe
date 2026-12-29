@@ -1,21 +1,25 @@
-🧵 1/3 How wpipe eliminated 'database is locked' and cut SQLite overhead from ~300ms to <15ms
+🧵 1/3 OperationalError: database is locked.
 
-Using SQLite in concurrent Python pipelines usually ends in one infamous exception: OperationalError: database is locked.
+Opening per-step SQLite connections in concurrent Python pipelines triggers lock contention and ~300ms commit overhead.
 
----
-2/3 wpipe patches WSQLite with a thread-safe RLock connection pool, PRAGMA journal_mode=WAL, synchronous=OFF, busy_timeout=60000, and single final commit.
-
-```python
-# Inside wpipe/__init__.py connection pool
-conn.execute("PRAGMA journal_mode=WAL")
-conn.execute("PRAGMA synchronous=OFF")
-conn.execute("PRAGMA cache_size=-10000")
-conn.execute("PRAGMA busy_timeout=60000")
-```
+WPipe v2.2.0 cuts execution latency to <15ms with an RLock WAL pool & single final commit. 👇
 
 ---
-3/3 MIT Open Source · ~300ms -> <15ms (v2.1.2) · PRAGMA journal_mode=WAL
+2/3 Auto-tuned WAL, busy_timeout & atexit cleanup in 1 call:
+
+from wpipe import Pipeline, step
+@step(name="e")
+def e(c): return {"ok": 1}
+p = Pipeline(pipeline_name="t", tracking_db="r.db")
+p.set_steps([e])
+p.run({})
+
+---
+3/3 MIT · Python >=3.9 · PRAGMA synchronous=OFF trades OS power-loss durability for <15ms speed.
+
+How do you avoid SQLite lock contention in Python?
+
+Try in 10s: pip install wpipe
 ⭐ https://github.com/wisrovi/wpipe
-📦 pip install wpipe
 
-#Python #SQLite #PerformanceEngineering #Backend #WisroviSuite
+#Python #SQLite #WisroviSuite
