@@ -1,21 +1,19 @@
-🧵 1/3 Never restart a 2-hour pipeline from step 1: CheckpointManager in wpipe
+1/3 Never restart a 2-hour Python pipeline from step 1 at 3 AM.
 
-When step 9 of a long ETL or scraping job fails at 3 AM, restarting from step 1 wastes time and API quotas.
-
----
-2/3 CheckpointManager persists step checkpoints safely—handling non-serializable objects and circular references—so pipelines resume cleanly.
-
-```python
-from wpipe import CheckpointManager, Pipeline
-
-ckpt = CheckpointManager(checkpoint_dir="./checkpoints")
-pipe = Pipeline(pipeline_name="resumable_etl")
-# Persist and resume state across executions
-```
+Keeping intermediate state only in RAM loses everything when step 9 fails—wasting compute time and API quotas. 🧵
 
 ---
-3/3 MIT Open Source · CheckpointManager · examples/10_checkpointing
-⭐ https://github.com/wisrovi/wpipe
-📦 pip install wpipe
+2/3 wpipe (v2.2.0, MIT) adds SQLite CheckpointManager:
+- _seen cycle-safe object_to_dict()
+- get_last_checkpoint() checks status="success"
 
-#Python #DataEngineering #ETL #Resilience #WisroviSuite
+ckpt = CheckpointManager(db_path="checkpoints.db")
+ckpt.save_checkpoint("etl_1", 1, "extract", "success", {"rows": 500})
+
+---
+3/3 Single-node SQLite checkpointing (no Redis/Celery). Dedicated examples/10_checkpointing suite. How do you resume failed jobs?
+
+Try in 10s: pip install wpipe
+Repo (MIT): https://github.com/wisrovi/wpipe
+
+#Python #DataEngineering #WisroviSuite
