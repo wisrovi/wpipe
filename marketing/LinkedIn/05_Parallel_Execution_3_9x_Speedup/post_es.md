@@ -1,26 +1,30 @@
-# Aceleración verificada de 3.9x en I/O + fallback automático Proceso a Hilo en wpipe
+Aceleración verificada de 3.9x en I/O en Python sin boilerplate frágil de Pools
 
-El multiprocesamiento en Python es genial hasta que 'Can't pickle local object' tumba tu pipeline en producción.
+El multiprocesamiento en Python funciona bien hasta que "Can't pickle local object" tumba tu pipeline en producción.
 
-Los desarrolladores o ejecutan bucles secuenciales lentos o pelean con código frágil de ThreadPool/ProcessPool. ParallelExecutor de wpipe logró 3.9x de aceleración verificada (2.00s -> 0.51s) en 4 tareas I/O de 0.5s e incluye fallback automático Proceso->Hilo (v2.1.4).
+Muchos equipos terminan en bucles secuenciales lentos o manteniendo wrappers frágiles de ThreadPool y ProcessPool. En wpipe (v2.1.4 / v2.2.0, MIT), ParallelExecutor logró una aceleración verificada de 3.9x en I/O (2.00s -> 0.51s) sobre cuatro tareas de 0.5s en examples/20_benchmarks/phase2_benchmarks.py mediante estrategias explícitas ExecutionMode (SEQUENTIAL, IO_BOUND, CPU_BOUND).
 
-Capacidades verificadas (Día 05):
-- Benchmark reproducible en examples/20_benchmarks/phase2_benchmarks.py.
-- ExecutionMode explícito: SEQUENTIAL, IO_BOUND, CPU_BOUND.
-- El fallback automático evita errores Can't pickle con locks o generadores.
+Al orquestar pipelines completos, el bloque Parallel en Pipeline._execute_parallel añade un fallback automático pickle.dumps -> ThreadPoolExecutor para que los locks o generadores no picklables sigan ejecutándose sin romper el flujo.
 
-```python
+Instala y prueba:
+pip install wpipe
+
+import time
 from wpipe.parallel import ExecutionMode, ParallelExecutor
+
+def io_task(data):
+    time.sleep(0.5)
+    return {"ok": True}
 
 executor = ParallelExecutor(max_workers=4)
 for i in range(4):
     executor.add_step(f"task_{i}", io_task, mode=ExecutionMode.IO_BOUND)
 results = executor.execute({})
-```
 
-Revisa la guía técnica adjunta de 7 diapositivas (`companion_es.pdf`).
+Trade-off honesto: el fallback a ThreadPoolExecutor evita caídas por pickle en un solo nodo, pero los pasos CPU-bound en fallback siguen sujetos al GIL de Python.
 
-GitHub: https://github.com/wisrovi/wpipe
-PyPI: https://pypi.org/project/wpipe/
+¿Cómo manejas objetos no picklables en tus pipelines paralelos en Python?
 
-#Python #Concurrency #Performance #Parallelism #WisroviSuite
+https://github.com/wisrovi/wpipe
+
+#Python #Concurrency #OpenSource #DataEngineering #WisroviSuite
